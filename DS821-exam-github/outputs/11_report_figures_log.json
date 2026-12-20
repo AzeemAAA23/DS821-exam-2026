@@ -1,0 +1,18 @@
+{
+  "written": "2026-12-20T09:27:58",
+  "figures": [
+    "figure_1_cost_quality.png",
+    "figure_2_seeds.png",
+    "figure_D1_learning_curves.png",
+    "figure_D2_event_study.png"
+  ],
+  "sources": [
+    "08b_learning_curve.csv",
+    "08c_seeds.csv",
+    "08d_student_from_14b.csv",
+    "09_test_results.csv",
+    "09_speed_cost.csv",
+    "09d_bigger_teacher.csv",
+    "10_event_study.csv"
+  ]
+}

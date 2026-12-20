@@ -1,0 +1,39 @@
+{
+  "written": "2026-12-17T10:00:44",
+  "n_test": 300,
+  "n_directional": 180,
+  "sign_reversals": {
+    "teacher": 3,
+    "distilbert": 4,
+    "emb_lr": 10,
+    "tfidf_lr": 9,
+    "nb": 9,
+    "finbert": 8
+  },
+  "recall_gaps": [
+    {
+      "class": "negative",
+      "a": "teacher",
+      "b": "distilbert",
+      "n": 56,
+      "found_a": 51,
+      "found_b": 41,
+      "recall_gap": 0.179,
+      "gap_lo": 0.071,
+      "gap_hi": 0.286
+    },
+    {
+      "class": "negative",
+      "a": "distilbert",
+      "b": "finbert",
+      "n": 56,
+      "found_a": 41,
+      "found_b": 37,
+      "recall_gap": 0.071,
+      "gap_lo": -0.071,
+      "gap_hi": 0.214
+    }
+  ],
+  "n_boot": 1000,
+  "seed": 20261214
+}

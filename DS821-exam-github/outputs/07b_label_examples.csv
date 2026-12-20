@@ -1,0 +1,21 @@
+ticker,title,llm_label,p_positive,p_neutral,p_negative
+MYL,Mylan CEO Says Never Intended for Patients to be Paying List Price,negative,9.560744018699552e-08,0.037328749895095825,0.962671160697937
+JWN,"Stocks To Watch For May 13 (JWN, KSS, NVDA, URBN, WEN)",neutral,5.82912216486875e-05,0.999938428401947,3.2885548080230365e-06
+KSS,Storehouse Partners Likes KSS And ROST,neutral,0.4998406767845154,0.49984607100486755,0.0003132646670565009
+GME,Hold GameStop - Unclaimed Future Opportunities,neutral,0.0003293170011602342,0.9816908240318298,0.017979854717850685
+BLK,BlackRock Posts Good Earnings (BLK),positive,0.9980671405792236,0.0019267520401626825,6.132413545856252e-06
+GRPN,"Groupon Reports Q2 EPS $0.02 Vs Est $0.03, Sales $738.4M Vs Est $740.25M",negative,0.00030682949000038207,0.08507698774337769,0.9146161675453186
+CI,A.M. Best Affirms Cigna Rating - Analyst Blog,neutral,0.0011692142579704523,0.998569905757904,0.00026088199228979647
+CI,"Anthem Will Acquire Cigna, Anthem to Issue $103.40 Cash, 0.5152 Shares For Each Cigna Share",neutral,0.030920151621103287,0.9036256074905396,0.06545425206422806
+KR,Kroger Still Has At Least 25% Upside,positive,0.9958900213241577,0.004070139490067959,3.990127152064815e-05
+CSX,From CSX Presentation: Expecting Double-Digit EPS Growth in FY15,positive,0.9626498222351074,0.03732680901885033,2.3393471565213986e-05
+MYL,Mylan Unveils Generic Crestor Tablets,neutral,3.120162000413984e-05,0.9999598860740662,8.939331564761233e-06
+GRPN,Groupon Rises 10%; $12.73,positive,0.9999452829360962,5.144423630554229e-05,3.2886159715417307e-06
+HD,"The Best of TheStreet.com (HD, EBAY, HPQ)",neutral,0.04742540791630745,0.9525660872459412,8.51577442517737e-06
+GME,"Credit Suisse: GameStop 'On Pause,' Lowers Price Target",negative,3.85076592834821e-09,1.1861344795249806e-08,1.0
+GRPN,Groupon Shares Spike Lower; Appears to be Very Delayed Reaction to Letter Dated May 31 from SEC Indicating Company's Accounting Methods Under Review; Watch for a Bounce,negative,5.602824870720724e-09,2.5613451271055965e-06,0.9999974370002747
+MDT,Medtronic Announces Purchase of Aircraft Medical for $110M in Cash,neutral,0.11919467151165009,0.8807471990585327,5.817830970045179e-05
+TJX,"TJX Shares Up 1.6% Premarket Following Goldman Upgrade, Addition to 'Conviction Buy' List",positive,0.9999997019767761,1.6374249867112667e-07,1.275201810813087e-07
+MYL,Mylan Begins Offer To Acquire Perrigo For $75/Share Cash & 2.3 Mylan Ordinary Shares For Each Perrigo Share,neutral,0.22244057059288025,0.7763922214508057,0.0011672399705275893
+CSX,CSX Sees Productivity Savings ~$200M,positive,0.9044812917709351,0.09533466398715973,0.00018403405556455255
+EA,It's In The Game For Electronic Arts (ERTS),neutral,6.961569397390122e-06,0.9998841285705566,0.00010889583791140467

@@ -1,0 +1,8 @@
+ticker,n_headlines,n_years,has_prices,covers_years,reason
+EWJ,4526,12,True,True,fund (EXCLUDE_TICKERS)
+FCAU,4334,7,True,False,news in < 80% of years
+TWX,4099,11,False,True,no price file
+SLV,4012,12,True,True,fund (EXCLUDE_TICKERS)
+YHOO,3882,4,False,False,no price file and too few years
+GMCR,3669,10,False,True,no price file
+DOW,3645,12,True,True,prices cover only 18% of its news (prices 2019-03 to 2023-12)

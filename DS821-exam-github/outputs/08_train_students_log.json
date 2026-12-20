@@ -1,0 +1,51 @@
+{
+  "written": "2026-12-16T09:16:37",
+  "n_train": 4500,
+  "n_val": 499,
+  "student_input": "title",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "teacher_label_shares_train": {
+    "neutral": 0.471,
+    "positive": 0.302,
+    "negative": 0.227
+  },
+  "C_tfidf_lr": 5,
+  "C_emb_lr": 5,
+  "bert_curve": true,
+  "bert_settings": {
+    "model": "distilbert/distilbert-base-uncased",
+    "epochs": 2,
+    "lr": 3e-05,
+    "batch": 16,
+    "max_length": 64
+  },
+  "validation_agreement_with_teacher": {
+    "nb": {
+      "accuracy": 0.731,
+      "macro_f1": 0.693,
+      "kappa": 0.557
+    },
+    "tfidf_lr": {
+      "accuracy": 0.776,
+      "macro_f1": 0.743,
+      "kappa": 0.632
+    },
+    "emb_lr": {
+      "accuracy": 0.745,
+      "macro_f1": 0.73,
+      "kappa": 0.594
+    },
+    "distilbert": {
+      "accuracy": 0.834,
+      "macro_f1": 0.815,
+      "kappa": 0.73
+    }
+  },
+  "timing": {
+    "nb_train_seconds": 0.05,
+    "tfidf_lr_train_seconds": 0.99,
+    "embed_seconds_per_1000": 0.49,
+    "distilbert_train_seconds": 39.0
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "written": "2026-12-16T22:06:28",
+  "fractions": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    1.0
+  ],
+  "rule": "smallest share with dev macro-F1 >= teacher dev macro-F1 - 0.01",
+  "recommended_share_from_dev": 0.5,
+  "n_dev": 100,
+  "n_test": 300,
+  "margin_auc_for_student_errors": 0.652,
+  "student_accuracy_test": 0.773,
+  "cost_inputs_hours_per_million": {
+    "student_hours": 0.3925,
+    "teacher_hours": 299.0556
+  },
+  "gpu_price_per_hour": 0.42,
+  "test_curve": [
+    {
+      "share_to_teacher": 0.0,
+      "n_to_teacher": 0,
+      "accuracy": 0.773,
+      "accuracy_lo": 0.727,
+      "accuracy_hi": 0.82,
+      "macro_f1": 0.776,
+      "macro_f1_lo": 0.728,
+      "macro_f1_hi": 0.823,
+      "kappa": 0.64,
+      "kappa_lo": 0.571,
+      "kappa_hi": 0.713,
+      "f1_gap_to_teacher": -0.037,
+      "f1_gap_lo": -0.082,
+      "f1_gap_hi": 0.009,
+      "hours_per_million": 0.393,
+      "usd_per_million": 0.16,
+      "gap_closed": 0.0
+    },
+    {
+      "share_to_teacher": 0.05,
+      "n_to_teacher": 15,
+      "accuracy": 0.78,
+      "accuracy_lo": 0.737,
+      "accuracy_hi": 0.827,
+      "macro_f1": 0.786,
+      "macro_f1_lo": 0.74,
+      "macro_f1_hi": 0.831,
+      "kappa": 0.652,
+      "kappa_lo": 0.58,
+      "kappa_hi": 0.724,
+      "f1_gap_to_teacher": -0.028,
+      "f1_gap_lo": -0.065,
+      "f1_gap_hi": 0.016,
+      "hours_per_million": 15.345,
+      "usd_per_million": 6.45,
+      "gap_closed": 0.27
+    },
+    {
+      "share_to_teacher": 0.1,
+      "n_to_teacher": 30,
+      "accuracy": 0.787,
+      "accuracy_lo": 0.74,
+      "accuracy_hi": 0.83,
+      "macro_f1": 0.792,
+      "macro_f1_lo": 0.744,
+      "macro_f1_hi": 0.836,
+      "kappa": 0.663,
+      "kappa_lo": 0.593,
+      "kappa_hi": 0.731,
+      "f1_gap_to_teacher": -0.021,
+      "f1_gap_lo": -0.055,
+      "f1_gap_hi": 0.019,
+      "hours_per_million": 30.298,
+      "usd_per_million": 12.73,
+      "gap_closed": 0.43
+    },
+    {
+      "share_to_teacher": 0.2,
+      "n_to_teacher": 60,
+      "accuracy": 0.81,
+      "accuracy_lo": 0.767,
+      "accuracy_hi": 0.85,
+      "macro_f1": 0.82,
+      "macro_f1_lo": 0.776,
+      "macro_f1_hi": 0.86,
+      "kappa": 0.701,
+      "kappa_lo": 0.631,
+      "kappa_hi": 0.764,
+      "f1_gap_to_teacher": 0.007,
+      "f1_gap_lo": -0.024,
+      "f1_gap_hi": 0.038,
+      "hours_per_million": 60.204,
+      "usd_per_million": 25.29,
+      "gap_closed": 1.19
+    },
+    {
+      "share_to_teacher": 0.3,
+      "n_to_teacher": 90,
+      "accuracy": 0.817,
+      "accuracy_lo": 0.773,
+      "accuracy_hi": 0.857,
+      "macro_f1": 0.83,
+      "macro_f1_lo": 0.787,
+      "macro_f1_hi": 0.867,
+      "kappa": 0.711,
+      "kappa_lo": 0.646,
+      "kappa_hi": 0.773,
+      "f1_gap_to_teacher": 0.017,
+      "f1_gap_lo": -0.008,
+      "f1_gap_hi": 0.042,
+      "hours_per_million": 90.109,
+      "usd_per_million": 37.85,
+      "gap_closed": 1.46
+    },
+    {
+      "share_to_teacher": 0.5,
+      "n_to_teacher": 150,
+      "accuracy": 0.797,
+      "accuracy_lo": 0.753,
+      "accuracy_hi": 0.837,
+      "macro_f1": 0.811,
+      "macro_f1_lo": 0.767,
+      "macro_f1_hi": 0.852,
+      "kappa": 0.68,
+      "kappa_lo": 0.611,
+      "kappa_hi": 0.745,
+      "f1_gap_to_teacher": -0.002,
+      "f1_gap_lo": -0.019,
+      "f1_gap_hi": 0.016,
+      "hours_per_million": 149.92,
+      "usd_per_million": 62.97,
+      "gap_closed": 0.95
+    },
+    {
+      "share_to_teacher": 1.0,
+      "n_to_teacher": 300,
+      "accuracy": 0.797,
+      "accuracy_lo": 0.75,
+      "accuracy_hi": 0.837,
+      "macro_f1": 0.813,
+      "macro_f1_lo": 0.769,
+      "macro_f1_hi": 0.853,
+      "kappa": 0.681,
+      "kappa_lo": 0.609,
+      "kappa_hi": 0.747,
+      "f1_gap_to_teacher": 0.0,
+      "f1_gap_lo": 0.0,
+      "f1_gap_hi": 0.0,
+      "hours_per_million": 299.056,
+      "usd_per_million": 125.6,
+      "gap_closed": 1.0
+    }
+  ],
+  "dev_curve": [
+    {
+      "share_to_teacher": 0.0,
+      "n_to_teacher": 0,
+      "macro_f1": 0.721
+    },
+    {
+      "share_to_teacher": 0.05,
+      "n_to_teacher": 5,
+      "macro_f1": 0.733
+    },
+    {
+      "share_to_teacher": 0.1,
+      "n_to_teacher": 10,
+      "macro_f1": 0.753
+    },
+    {
+      "share_to_teacher": 0.2,
+      "n_to_teacher": 20,
+      "macro_f1": 0.749
+    },
+    {
+      "share_to_teacher": 0.3,
+      "n_to_teacher": 30,
+      "macro_f1": 0.782
+    },
+    {
+      "share_to_teacher": 0.5,
+      "n_to_teacher": 50,
+      "macro_f1": 0.802
+    },
+    {
+      "share_to_teacher": 1.0,
+      "n_to_teacher": 100,
+      "macro_f1": 0.81
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "written": "2026-12-15T13:34:48",
+  "columns_used": {
+    "date": "Date",
+    "title": "Article_title",
+    "ticker": "Stock_symbol",
+    "publisher": "Publisher",
+    "url": "Url"
+  },
+  "period": [
+    "2009-01-01",
+    "2020-06-30"
+  ],
+  "rows_read": 13057514,
+  "dropped_missing": 9804627,
+  "dropped_outside_period": 1,
+  "rows_kept": 3252886
+}

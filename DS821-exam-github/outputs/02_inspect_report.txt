@@ -1,0 +1,50 @@
+File: /content/drive/MyDrive/DS821_exam/data/raw/Stock_news/All_external.csv
+Columns: ['Date', 'Article_title', 'Stock_symbol', 'Url', 'Publisher', 'Author', 'Article', 'Lsa_summary', 'Luhn_summary', 'Textrank_summary', 'Lexrank_summary']
+Column mapping used by the scripts: {'date': 'Date', 'title': 'Article_title', 'ticker': 'Stock_symbol', 'publisher': 'Publisher', 'url': 'Url'}
+
+First 5 rows (date, ticker, title):
+                      Date Stock_symbol                                                                            Article_title
+0  2020-06-05 06:30:54 UTC            A                                                  Stocks That Hit 52-Week Highs On Friday
+1  2020-06-03 06:45:20 UTC            A                                               Stocks That Hit 52-Week Highs On Wednesday
+2  2020-05-26 00:30:07 UTC            A                                                            71 Biggest Movers From Friday
+3  2020-05-22 08:45:06 UTC            A                                             46 Stocks Moving In Friday's Mid-Day Session
+4  2020-05-22 07:38:59 UTC            A  B of A Securities Maintains Neutral on Agilent Technologies, Raises Price Target to $88
+
+Examples of raw date values: ['2013-07-09 00:00:00 UTC', '2012-12-12 00:00:00 UTC', '2011-10-12 00:00:00 UTC', '2013-07-09 00:00:00 UTC', '2019-12-04 00:00:00 UTC', '2012-11-27 00:00:00 UTC', '2012-01-11 00:00:00 UTC', '2010-12-30 00:00:00 UTC']
+Share with a time zone suffix 'UTC': 100.0%
+Share that could not be parsed: 0.0%
+Share with a time of day other than 00:00:00: 3.2%
+Hour of day (UTC) distribution, share of rows:
+Date
+0     0.969
+1     0.001
+2     0.002
+3     0.003
+4     0.005
+5     0.004
+6     0.005
+7     0.003
+8     0.003
+9     0.001
+10    0.001
+11    0.001
+12    0.001
+13    0.001
+14    0.001
+15    0.000
+16    0.000
+17    0.000
+19    0.000
+20    0.000
+If most news falls between 13 and 21 UTC, the times are probably UTC
+(US trading hours are 14:30-21:00 UTC). If they cluster around 9-16,
+they may be New York time.
+
+Price archive: 15386 CSV files, e.g. ['full_history/RIV.csv', '__MACOSX/full_history/._RIV.csv', 'full_history/ANTE.csv', '__MACOSX/full_history/._ANTE.csv', 'full_history/CSCO.csv']
+Columns in full_history/RIV.csv: ['date', 'volume', 'open', 'high', 'low', 'close', 'adj close']
+         date  volume   open    high     low  close  adj close
+0  2023-12-28  196100  11.06  11.100  10.930  11.00      11.00
+1  2023-12-27   64900  11.09  11.150  11.090  11.11      11.11
+2  2023-12-26  180600  11.13  11.149  10.975  11.13      11.13
+3  2023-12-22  100700  11.15  11.200  11.110  11.12      11.12
+4  2023-12-21   68400  11.32  11.320  11.140  11.19      11.19

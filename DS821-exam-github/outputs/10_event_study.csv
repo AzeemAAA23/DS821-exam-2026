@@ -1,0 +1,13 @@
+group,day,n,mean_ar_bp,se_bp
+positive,-1,6248,18.27,2.81
+positive,0,6247,53.56,3.04
+positive,1,6246,15.85,2.82
+positive,2,6245,-3.15,2.54
+neutral,-1,11829,1.15,2.16
+neutral,0,11831,1.08,2.07
+neutral,1,11832,-4.71,2.06
+neutral,2,11832,-2.81,2.07
+negative,-1,3277,-36.75,5.55
+negative,0,3277,-92.65,6.63
+negative,1,3278,-30.62,5.33
+negative,2,3277,-6.75,4.36

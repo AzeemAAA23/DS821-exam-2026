@@ -1,0 +1,190 @@
+{
+  "written": "2026-12-16T21:55:30",
+  "n_test": 300,
+  "device": "cuda",
+  "gold_shares": {
+    "positive": 0.413,
+    "neutral": 0.4,
+    "negative": 0.187
+  },
+  "results": {
+    "teacher": {
+      "accuracy": 0.797,
+      "accuracy_lo": 0.75,
+      "accuracy_hi": 0.837,
+      "macro_f1": 0.813,
+      "macro_f1_lo": 0.769,
+      "macro_f1_hi": 0.853,
+      "kappa": 0.681,
+      "kappa_lo": 0.609,
+      "kappa_hi": 0.747,
+      "f1_gap_to_teacher": NaN,
+      "f1_gap_lo": NaN,
+      "f1_gap_hi": NaN,
+      "agree_with_teacher": NaN,
+      "kappa_with_teacher": NaN
+    },
+    "nb": {
+      "accuracy": 0.657,
+      "accuracy_lo": 0.603,
+      "accuracy_hi": 0.707,
+      "macro_f1": 0.642,
+      "macro_f1_lo": 0.581,
+      "macro_f1_hi": 0.694,
+      "kappa": 0.45,
+      "kappa_lo": 0.37,
+      "kappa_hi": 0.526,
+      "f1_gap_to_teacher": -0.172,
+      "f1_gap_lo": -0.232,
+      "f1_gap_hi": -0.116,
+      "agree_with_teacher": 0.76,
+      "kappa_with_teacher": 0.591
+    },
+    "tfidf_lr": {
+      "accuracy": 0.687,
+      "accuracy_lo": 0.637,
+      "accuracy_hi": 0.737,
+      "macro_f1": 0.668,
+      "macro_f1_lo": 0.61,
+      "macro_f1_hi": 0.723,
+      "kappa": 0.501,
+      "kappa_lo": 0.424,
+      "kappa_hi": 0.577,
+      "f1_gap_to_teacher": -0.145,
+      "f1_gap_lo": -0.202,
+      "f1_gap_hi": -0.09,
+      "agree_with_teacher": 0.773,
+      "kappa_with_teacher": 0.612
+    },
+    "emb_lr": {
+      "accuracy": 0.723,
+      "accuracy_lo": 0.67,
+      "accuracy_hi": 0.77,
+      "macro_f1": 0.72,
+      "macro_f1_lo": 0.661,
+      "macro_f1_hi": 0.769,
+      "kappa": 0.564,
+      "kappa_lo": 0.481,
+      "kappa_hi": 0.635,
+      "f1_gap_to_teacher": -0.093,
+      "f1_gap_lo": -0.145,
+      "f1_gap_hi": -0.04,
+      "agree_with_teacher": 0.79,
+      "kappa_with_teacher": 0.653
+    },
+    "zero_shot": {
+      "accuracy": 0.43,
+      "accuracy_lo": 0.38,
+      "accuracy_hi": 0.483,
+      "macro_f1": 0.372,
+      "macro_f1_lo": 0.321,
+      "macro_f1_hi": 0.428,
+      "kappa": 0.089,
+      "kappa_lo": 0.021,
+      "kappa_hi": 0.159,
+      "f1_gap_to_teacher": -0.441,
+      "f1_gap_lo": -0.509,
+      "f1_gap_hi": -0.369,
+      "agree_with_teacher": 0.323,
+      "kappa_with_teacher": 0.059
+    },
+    "distilbert": {
+      "accuracy": 0.773,
+      "accuracy_lo": 0.727,
+      "accuracy_hi": 0.82,
+      "macro_f1": 0.776,
+      "macro_f1_lo": 0.728,
+      "macro_f1_hi": 0.823,
+      "kappa": 0.64,
+      "kappa_lo": 0.571,
+      "kappa_hi": 0.713,
+      "f1_gap_to_teacher": -0.037,
+      "f1_gap_lo": -0.082,
+      "f1_gap_hi": 0.009,
+      "agree_with_teacher": 0.843,
+      "kappa_with_teacher": 0.738
+    },
+    "finbert": {
+      "accuracy": 0.693,
+      "accuracy_lo": 0.637,
+      "accuracy_hi": 0.75,
+      "macro_f1": 0.694,
+      "macro_f1_lo": 0.637,
+      "macro_f1_hi": 0.75,
+      "kappa": 0.514,
+      "kappa_lo": 0.429,
+      "kappa_hi": 0.597,
+      "f1_gap_to_teacher": -0.119,
+      "f1_gap_lo": -0.179,
+      "f1_gap_hi": -0.063,
+      "agree_with_teacher": 0.737,
+      "kappa_with_teacher": 0.556
+    }
+  },
+  "speed_cost": {
+    "nb": {
+      "seconds_per_1000": 0.0118,
+      "runs_on": "CPU",
+      "hours_per_million": 0.0033,
+      "usd_per_million": NaN,
+      "times_faster_than_teacher": 91216.6226
+    },
+    "tfidf_lr": {
+      "seconds_per_1000": 0.0251,
+      "runs_on": "CPU",
+      "hours_per_million": 0.007,
+      "usd_per_million": NaN,
+      "times_faster_than_teacher": 42948.7411
+    },
+    "emb_lr": {
+      "seconds_per_1000": 0.4723,
+      "runs_on": "GPU",
+      "hours_per_million": 0.1312,
+      "usd_per_million": 0.0551,
+      "times_faster_than_teacher": 2279.5717
+    },
+    "zero_shot": {
+      "seconds_per_1000": 0.4649,
+      "runs_on": "GPU",
+      "hours_per_million": 0.1291,
+      "usd_per_million": 0.0542,
+      "times_faster_than_teacher": 2315.6385
+    },
+    "distilbert": {
+      "seconds_per_1000": 1.4129,
+      "runs_on": "GPU",
+      "hours_per_million": 0.3925,
+      "usd_per_million": 0.1648,
+      "times_faster_than_teacher": 762.0001
+    },
+    "finbert": {
+      "seconds_per_1000": 2.7322,
+      "runs_on": "GPU",
+      "hours_per_million": 0.7589,
+      "usd_per_million": 0.3188,
+      "times_faster_than_teacher": 394.0482
+    },
+    "teacher": {
+      "seconds_per_1000": 1076.6,
+      "runs_on": "GPU",
+      "hours_per_million": 299.0556,
+      "usd_per_million": 125.6033,
+      "times_faster_than_teacher": 1.0
+    }
+  },
+  "self_agreement": {
+    "accuracy": 0.97,
+    "accuracy_lo": 0.93,
+    "accuracy_hi": 1.0,
+    "macro_f1": 0.976,
+    "macro_f1_lo": 0.946,
+    "macro_f1_hi": 1.0,
+    "kappa": 0.952,
+    "kappa_lo": 0.893,
+    "kappa_hi": 1.0,
+    "teacher_on_same_100_accuracy": 0.84,
+    "n_disagreements": 3
+  },
+  "n_boot": 1000,
+  "gpu_price_per_hour": 0.42
+}

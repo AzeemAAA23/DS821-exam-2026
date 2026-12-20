@@ -1,0 +1,3 @@
+model,accuracy,accuracy_lo,accuracy_hi,macro_f1,macro_f1_lo,macro_f1_hi,kappa,kappa_lo,kappa_hi,f1_gap_to_7b,f1_gap_lo,f1_gap_hi,seconds_per_1000,gpu_hours_per_million,usd_per_million,gpu,peak_gpu_memory_gb
+teacher_7b,0.797,0.75,0.837,0.813,0.769,0.853,0.681,0.609,0.747,,,,1076.6,299.1,125.6,Tesla T4,11.45
+teacher_14b,0.857,0.817,0.893,0.865,0.823,0.901,0.774,0.71,0.83,0.052,0.013,0.092,1804.3,501.2,210.5,Tesla T4,11.79

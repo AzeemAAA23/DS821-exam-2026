@@ -1,0 +1,13 @@
+signal,direction,lags,n,F,p_value,sum_of_coefficients
+tfidf_lr,sentiment -> returns,1,71237,50.761,0.0,0.002696
+tfidf_lr,returns -> sentiment,1,71237,35.327,0.0,0.308353
+tfidf_lr,sentiment -> returns,3,71187,17.709,0.0,0.003111
+tfidf_lr,returns -> sentiment,3,71187,16.571,0.0,0.559488
+tfidf_lr,sentiment -> returns,5,71137,11.066,0.0,0.003436
+tfidf_lr,returns -> sentiment,5,71137,11.058,0.0,0.733157
+distilbert,sentiment -> returns,1,71237,47.31,0.0,0.002162
+distilbert,returns -> sentiment,1,71237,69.308,0.0,0.591784
+distilbert,sentiment -> returns,3,71187,17.102,0.0,0.002093
+distilbert,returns -> sentiment,3,71187,27.979,0.0,0.9133
+distilbert,sentiment -> returns,5,71137,11.06,0.0,0.002104
+distilbert,returns -> sentiment,5,71137,18.804,0.0,1.1653

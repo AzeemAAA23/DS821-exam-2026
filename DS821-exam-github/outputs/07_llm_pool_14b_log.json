@@ -1,0 +1,21 @@
+{
+  "written": "2026-12-17T18:17:14",
+  "mode": "pool",
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "tag": "14b",
+  "batch": 2,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "four_bit": true,
+  "prompt_sha1": "c840b1b48f",
+  "n_few_shot": 8,
+  "n_labelled_this_run": 5000,
+  "seconds_per_1000": 1804.3,
+  "label_shares": {
+    "neutral": 0.471,
+    "positive": 0.323,
+    "negative": 0.206
+  },
+  "median_label_mass": 1.0,
+  "peak_gpu_memory_gb": 11.79
+}

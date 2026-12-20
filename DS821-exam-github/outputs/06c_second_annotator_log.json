@@ -1,0 +1,141 @@
+{
+  "written": "2026-12-18T15:12:48",
+  "n": 50,
+  "results": [
+    {
+      "reference": "me (first)",
+      "compared": "me again",
+      "accuracy": 0.98,
+      "accuracy_lo": 0.94,
+      "accuracy_hi": 1.0,
+      "macro_f1": 0.983,
+      "macro_f1_lo": 0.943,
+      "macro_f1_hi": 1.0,
+      "kappa": 0.969,
+      "kappa_lo": 0.897,
+      "kappa_hi": 1.0
+    },
+    {
+      "reference": "me (first)",
+      "compared": "second annotator",
+      "accuracy": 0.94,
+      "accuracy_lo": 0.86,
+      "accuracy_hi": 1.0,
+      "macro_f1": 0.942,
+      "macro_f1_lo": 0.86,
+      "macro_f1_hi": 1.0,
+      "kappa": 0.905,
+      "kappa_lo": 0.776,
+      "kappa_hi": 1.0
+    },
+    {
+      "reference": "me again",
+      "compared": "second annotator",
+      "accuracy": 0.92,
+      "accuracy_lo": 0.84,
+      "accuracy_hi": 0.98,
+      "macro_f1": 0.925,
+      "macro_f1_lo": 0.839,
+      "macro_f1_hi": 0.984,
+      "kappa": 0.874,
+      "kappa_lo": 0.742,
+      "kappa_hi": 0.969
+    },
+    {
+      "reference": "me (first)",
+      "compared": "teacher",
+      "accuracy": 0.84,
+      "accuracy_lo": 0.74,
+      "accuracy_hi": 0.94,
+      "macro_f1": 0.833,
+      "macro_f1_lo": 0.713,
+      "macro_f1_hi": 0.931,
+      "kappa": 0.748,
+      "kappa_lo": 0.571,
+      "kappa_hi": 0.9
+    },
+    {
+      "reference": "me (first)",
+      "compared": "distilbert",
+      "accuracy": 0.88,
+      "accuracy_lo": 0.78,
+      "accuracy_hi": 0.96,
+      "macro_f1": 0.875,
+      "macro_f1_lo": 0.767,
+      "macro_f1_hi": 0.956,
+      "kappa": 0.81,
+      "kappa_lo": 0.654,
+      "kappa_hi": 0.934
+    },
+    {
+      "reference": "me (first)",
+      "compared": "finbert",
+      "accuracy": 0.6,
+      "accuracy_lo": 0.46,
+      "accuracy_hi": 0.74,
+      "macro_f1": 0.586,
+      "macro_f1_lo": 0.418,
+      "macro_f1_hi": 0.72,
+      "kappa": 0.355,
+      "kappa_lo": 0.137,
+      "kappa_hi": 0.557
+    },
+    {
+      "reference": "second annotator",
+      "compared": "teacher",
+      "accuracy": 0.86,
+      "accuracy_lo": 0.76,
+      "accuracy_hi": 0.96,
+      "macro_f1": 0.854,
+      "macro_f1_lo": 0.734,
+      "macro_f1_hi": 0.952,
+      "kappa": 0.774,
+      "kappa_lo": 0.602,
+      "kappa_hi": 0.93
+    },
+    {
+      "reference": "second annotator",
+      "compared": "distilbert",
+      "accuracy": 0.82,
+      "accuracy_lo": 0.7,
+      "accuracy_hi": 0.92,
+      "macro_f1": 0.814,
+      "macro_f1_lo": 0.685,
+      "macro_f1_hi": 0.92,
+      "kappa": 0.709,
+      "kappa_lo": 0.51,
+      "kappa_hi": 0.871
+    },
+    {
+      "reference": "second annotator",
+      "compared": "finbert",
+      "accuracy": 0.58,
+      "accuracy_lo": 0.44,
+      "accuracy_hi": 0.72,
+      "macro_f1": 0.546,
+      "macro_f1_lo": 0.373,
+      "macro_f1_hi": 0.688,
+      "kappa": 0.295,
+      "kappa_lo": 0.059,
+      "kappa_hi": 0.518
+    }
+  ],
+  "cross_me_second": {
+    "positive": {
+      "positive": 17,
+      "neutral": 0,
+      "negative": 0
+    },
+    "neutral": {
+      "positive": 2,
+      "neutral": 21,
+      "negative": 1
+    },
+    "negative": {
+      "positive": 0,
+      "neutral": 0,
+      "negative": 9
+    }
+  },
+  "n_disagreements_with_me": 3
+}

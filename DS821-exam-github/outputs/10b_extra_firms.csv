@@ -1,0 +1,124 @@
+ticker,n_headlines,fund_word_share,chosen,reason
+EWJ,4526,0.225,False,fund (EXCLUDE_TICKERS)
+FCAU,4334,0.011,False,news in too few years
+TWX,4099,0.016,False,no price file
+SLV,4012,0.097,False,fund (EXCLUDE_TICKERS)
+YHOO,3882,0.014,False,no price file
+GMCR,3669,0.012,False,no price file
+DOW,3645,0.035,False,prices cover only 18% of its news
+PBR,3634,0.072,True,
+PANW,3591,0.018,False,news in too few years
+LLY,3538,0.019,True,
+TSN,3533,0.015,True,
+SLB,3513,0.064,False,prices cover only 86% of its news
+STZ,3510,0.029,False,prices cover only 72% of its news
+AEO,3491,0.007,True,
+LEN,3478,0.03,True,
+RAD,3435,0.007,True,
+TIF,3399,0.014,False,prices cover only 55% of its news
+JD,3394,0.031,False,news in too few years
+WFM,3371,0.013,False,no price file
+FOXA,3363,0.024,False,news in too few years
+ALK,3362,0.017,True,
+PCG,3340,0.019,True,
+GXC,3335,0.038,False,fund: SPDR S&P China ETF (removed by hand)
+MRK,3335,0.028,True,
+BHI,3279,0.035,False,no price file
+BSX,3268,0.013,True,
+NTAP,3253,0.014,True,
+MS,3246,0.041,True,
+LOW,3237,0.025,True,
+DUK,3165,0.046,True,
+MU,3149,0.012,True,
+AKS,3147,0.009,False,no price file
+NVDA,3146,0.034,True,
+HUM,3145,0.022,True,
+BUD,3132,0.017,True,
+SIRI,3125,0.01,False,prices cover only 43% of its news
+PGJ,3114,0.043,False,fund: Invesco Golden Dragon China ETF (removed by hand)
+QQQ,3106,0.084,False,fund (EXCLUDE_TICKERS)
+KEY,3102,0.014,True,
+GPS,3096,0.012,True,
+FXP,3090,0.068,False,fund: ProShares UltraShort FTSE China 50 (removed by hand)
+SAVE,3075,0.015,True,
+EWI,3060,0.094,False,fund: iShares MSCI Italy ETF (removed by hand)
+YINN,3049,0.021,False,no price file
+D,3045,0.047,True,
+M,3029,0.011,True,
+NFLX,3028,0.03,False,news in too few years
+EBAY,3026,0.018,True,
+NSC,3007,0.019,True,
+ULTA,2976,0.019,True,
+VZ,2972,0.031,False,no price file
+AA,2953,0.026,False,"ticker reused: Alcoa Inc. until the 2016 split, Alcoa Corp. after (removed by hand)"
+QCOM,2948,0.024,True,
+JNJ,2928,0.065,True,
+DAL,2926,0.022,True,
+MAR,2920,0.011,True,
+JPM,2883,0.074,False,news in too few years
+KO,2874,0.055,True,
+ABX,2867,0.047,False,no price file
+BABA,2863,0.041,False,news in too few years
+TRV,2859,0.024,True,
+SPWR,2850,0.018,True,
+EW,2848,0.029,True,
+XPP,2832,0.019,False,fund: ProShares Ultra FTSE China 50 (removed by hand)
+AET,2823,0.022,False,no price file
+CAG,2809,0.011,True,
+DPZ,2794,0.01,True,
+PXD,2789,0.017,True,
+EWC,2781,0.261,False,probably a fund: 26% of headlines say ETF/fund/index/trust
+BAX,2779,0.018,True,
+MET,2776,0.025,True,
+DFS,2750,0.016,True,
+TWC,2749,0.019,False,no price file
+VWO,2742,0.411,False,probably a fund: 41% of headlines say ETF/fund/index/trust
+SYK,2737,0.023,True,
+WMB,2737,0.029,False,no price file
+ESRX,2735,0.022,False,no price file
+EWU,2732,0.033,False,fund: iShares MSCI United Kingdom ETF (removed by hand)
+APC,2730,0.052,False,no price file
+BBRY,2728,0.004,False,no price file
+NDAQ,2726,0.025,True,
+CHN,2725,0.027,False,fund: China Fund (closed-end fund) (removed by hand)
+ILMN,2724,0.034,True,
+COH,2723,0.013,False,no price file
+SYMC,2708,0.013,False,no price file
+MRO,2708,0.021,True,
+ORCL,2707,0.022,True,
+RSP,2706,0.054,False,fund: Invesco S&P 500 Equal Weight ETF (removed by hand)
+ERO,2700,0.01,False,no price file
+HTZ,2696,0.015,True,
+XLU,2696,0.279,False,probably a fund: 28% of headlines say ETF/fund/index/trust
+XLK,2694,0.441,False,probably a fund: 44% of headlines say ETF/fund/index/trust
+XLY,2694,0.238,False,probably a fund: 24% of headlines say ETF/fund/index/trust
+MON,2675,0.031,False,no price file
+AMTD,2668,0.037,True,
+KMB,2647,0.031,True,
+XLE,2634,0.44,False,probably a fund: 44% of headlines say ETF/fund/index/trust
+GOLD,2630,0.021,False,"ticker reused: Randgold Resources until 2019, Barrick Gold after (removed by hand)"
+WEN,2627,0.014,True,
+DD,2624,0.054,False,"ticker reused: E.I. du Pont until 2017, DuPont de Nemours from 2019 (removed by hand)"
+FL,2621,0.018,True,
+VNQ,2619,0.176,False,fund: Vanguard Real Estate ETF (removed by hand)
+WFC,2612,0.065,True,
+BRCM,2600,0.037,False,no price file
+CNC,2599,0.023,True,
+CLX,2599,0.026,True,
+CSIQ,2572,0.01,True,
+MNST,2572,0.016,False,news in too few years
+WBA,2569,0.022,False,news in too few years
+COF,2565,0.021,True,
+VGK,2562,0.08,False,news in too few years
+ANTM,2558,0.028,False,news in too few years
+PRGO,2558,0.025,True,
+MT,2555,0.009,True,
+TRIP,2549,0.011,True,
+UGAZ,2547,0.031,False,news in too few years
+CCL,2538,0.017,True,
+SHLD,2533,0.017,False,no price file
+RF,2528,0.017,True,
+BMY,2528,0.015,True,
+JCP,2526,0.01,False,news in too few years
+TSM,2524,0.056,True,
+ANF,2523,0.004,True,

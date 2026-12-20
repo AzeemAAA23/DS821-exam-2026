@@ -1,0 +1,4 @@
+# Step 07+ on Colab (GPU). Colab already has torch, transformers and accelerate.
+transformers
+accelerate
+bitsandbytes

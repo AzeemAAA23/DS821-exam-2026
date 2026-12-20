@@ -1,0 +1,10 @@
+# All steps. On Colab, torch is already installed; steps 07-10 also need requirements-gpu.txt.
+pandas>=2.0
+numpy
+pyarrow
+huggingface_hub
+scikit-learn
+matplotlib
+scipy
+statsmodels
+openpyxl

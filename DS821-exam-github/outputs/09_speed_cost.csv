@@ -1,0 +1,8 @@
+model,seconds_per_1000,runs_on,hours_per_million,usd_per_million,times_faster_than_teacher
+nb,0.0118,CPU,0.0033,,91216.6226
+tfidf_lr,0.0251,CPU,0.007,,42948.7411
+emb_lr,0.4723,GPU,0.1312,0.0551,2279.5717
+zero_shot,0.4649,GPU,0.1291,0.0542,2315.6385
+distilbert,1.4129,GPU,0.3925,0.1648,762.0001
+finbert,2.7322,GPU,0.7589,0.3188,394.0482
+teacher,1076.6,GPU,299.0556,125.6033,1.0

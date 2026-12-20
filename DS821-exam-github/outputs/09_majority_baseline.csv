@@ -1,0 +1,10 @@
+,0
+accuracy,0.413
+accuracy_lo,0.36
+accuracy_hi,0.467
+macro_f1,0.195
+macro_f1_lo,0.176
+macro_f1_hi,0.212
+kappa,0.0
+kappa_lo,0.0
+kappa_hi,0.0

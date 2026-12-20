@@ -1,0 +1,100 @@
+{
+  "written": "2026-12-18T22:19:20",
+  "n_test": 300,
+  "same_prompt": true,
+  "speed_from": "pool",
+  "prompt_sha1_7b": "c840b1b48f",
+  "prompt_sha1_14b": "c840b1b48f",
+  "model_14b": "Qwen/Qwen2.5-14B-Instruct",
+  "results": [
+    {
+      "model": "teacher_7b",
+      "accuracy": 0.797,
+      "accuracy_lo": 0.75,
+      "accuracy_hi": 0.837,
+      "macro_f1": 0.813,
+      "macro_f1_lo": 0.769,
+      "macro_f1_hi": 0.853,
+      "kappa": 0.681,
+      "kappa_lo": 0.609,
+      "kappa_hi": 0.747,
+      "f1_gap_to_7b": NaN,
+      "f1_gap_lo": NaN,
+      "f1_gap_hi": NaN,
+      "seconds_per_1000": 1076.6,
+      "gpu_hours_per_million": 299.1,
+      "usd_per_million": 125.6,
+      "gpu": "Tesla T4",
+      "peak_gpu_memory_gb": 11.45
+    },
+    {
+      "model": "teacher_14b",
+      "accuracy": 0.857,
+      "accuracy_lo": 0.817,
+      "accuracy_hi": 0.893,
+      "macro_f1": 0.865,
+      "macro_f1_lo": 0.823,
+      "macro_f1_hi": 0.901,
+      "kappa": 0.774,
+      "kappa_lo": 0.71,
+      "kappa_hi": 0.83,
+      "f1_gap_to_7b": 0.052,
+      "f1_gap_lo": 0.013,
+      "f1_gap_hi": 0.092,
+      "seconds_per_1000": 1804.3,
+      "gpu_hours_per_million": 501.2,
+      "usd_per_million": 210.5,
+      "gpu": "Tesla T4",
+      "peak_gpu_memory_gb": 11.79
+    }
+  ],
+  "recall_per_class": {
+    "t7": {
+      "positive": 0.621,
+      "neutral": 0.925,
+      "negative": 0.911
+    },
+    "t14": {
+      "positive": 0.758,
+      "neutral": 0.95,
+      "negative": 0.875
+    }
+  },
+  "label_shares": {
+    "t7": {
+      "positive": 0.277,
+      "neutral": 0.533,
+      "negative": 0.19
+    },
+    "t14": {
+      "positive": 0.323,
+      "neutral": 0.5,
+      "negative": 0.177
+    }
+  },
+  "teachers_agree": {
+    "accuracy": 0.857,
+    "kappa": 0.765
+  },
+  "cross_7b_14b": {
+    "positive": {
+      "positive": 73,
+      "neutral": 23,
+      "negative": 1
+    },
+    "neutral": {
+      "positive": 10,
+      "neutral": 134,
+      "negative": 6
+    },
+    "negative": {
+      "positive": 0,
+      "neutral": 3,
+      "negative": 50
+    }
+  },
+  "median_label_mass": {
+    "7b": 1.0,
+    "14b": 1.0
+  }
+}

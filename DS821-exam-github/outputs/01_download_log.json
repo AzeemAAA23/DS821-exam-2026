@@ -1,0 +1,15 @@
+{
+  "written": "2026-12-15T13:24:44",
+  "files": [
+    {
+      "file": "Stock_news/All_external.csv",
+      "path": "/content/drive/MyDrive/DS821_exam/data/raw/Stock_news/All_external.csv",
+      "size_gb": 5.731
+    },
+    {
+      "file": "Stock_price/full_history.zip",
+      "path": "/content/drive/MyDrive/DS821_exam/data/raw/Stock_price/full_history.zip",
+      "size_gb": 0.59
+    }
+  ]
+}
