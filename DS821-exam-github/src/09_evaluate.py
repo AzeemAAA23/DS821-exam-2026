@@ -1,11 +1,6 @@
 """
 Step 09: Score every model against my frozen test labels, and measure speed and cost.
 
-Course link: L1 s. 10 and L7 s. 19 (hand labels as the yardstick; check with
-something other than the model itself), coding challenge 1 (a transformers
-pipeline with batching, used for FinBERT), coding challenge 3 (Cohen's kappa),
-coding challenge 4 (zero-shot with label sentences), L4 s. 27 (the era of a text).
-
 Input:  data/processed/handlabels_test_frozen.xlsx  (my 300 labels, frozen in 06b)
         data/processed/handlabels_relabel.xlsx      (100 of them labelled again)
         data/processed/llm_test.parquet             (teacher, step 07)
@@ -21,33 +16,20 @@ Output: outputs/09_test_results.csv        (every model: accuracy, macro-F1, kap
         data/processed/test_predictions.parquet
         outputs/09_evaluate_log.json
 
-The models
-  teacher     Qwen2.5-7B-Instruct with my frozen prompt (step 07)
-  nb, tfidf_lr, emb_lr, distilbert   the students (step 08)
-  finbert     ProsusAI/finbert as it comes: the off-the-shelf alternative
-  zero_shot   sentence embeddings and three label sentences, no labels at all
-
-Two yardsticks
-  1. My labels (the gold standard): how good is each model?
-  2. The teacher's labels: how well does each student imitate the teacher?
-     A student can only be as good as the teacher if it imitates it well.
-
 Uncertainty
   300 headlines give wide intervals. Every score has a 95 % bootstrap interval
   (N_BOOT resamples of the 300 headlines). The gap between each model and the
-  teacher is bootstrapped on the same resamples (paired), which is tighter.
+  teacher is bootstrapped on the same resamples (paired).
 
 Self-agreement
-  100 test headlines were labelled a second time, a day later and blind. My
-  agreement with myself is the ceiling for every model. The step stops if the
+  100 test headlines were labelled a second time, a day later and blind. The step stops if the
   re-label file is not filled in, so the teacher's test labels are never shown
   before the re-labelling is done (use --no-relabel to run without it).
 
 Speed and cost
   Seconds per 1,000 headlines are measured on this machine (1,000 test titles,
-  after a warm-up). The teacher's speed comes from its pool run (5,000 headlines).
-  GPU models are costed at GPU_PRICE_PER_HOUR; models that run on a CPU are
-  marked as CPU, where the cost per million headlines is close to zero.
+  after a warm-up). The teacher's speed comes from its pool run.
+  GPU models are costed at GPU_PRICE_PER_HOUR.
 """
 import argparse
 import hashlib
@@ -84,7 +66,7 @@ RUNS_ON = {"teacher": "GPU", "nb": "CPU", "tfidf_lr": "CPU", "emb_lr": "GPU", "d
            "finbert": "GPU", "zero_shot": "GPU"}
 
 
-# ---- Data ------------------------------------------------------------------
+# Data
 
 def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -119,7 +101,7 @@ def load_relabel(gold):
     return re_[["news_id", "second"]].merge(gold[["news_id", "title", "gold"]], on="news_id")
 
 
-# ---- Metrics ---------------------------------------------------------------
+# Metrics
 
 def scores(y, p):
     return {"accuracy": accuracy_score(y, p), "macro_f1": f1_score(y, p, average="macro", labels=LABELS),
@@ -152,7 +134,7 @@ def bootstrap(y, p, ref=None, n=config.N_BOOT, seed=config.SEED):
     return out
 
 
-# ---- The models ------------------------------------------------------------
+# The models
 
 def load_predictors():
     """Each predictor maps a list of texts to a list of labels."""
@@ -195,7 +177,7 @@ def seconds_per_1000(fn, texts):
     return time.time() - t0
 
 
-# ---- Figures ---------------------------------------------------------------
+# Figures
 
 def plot_scores(res, self_f1):
     import matplotlib
@@ -256,7 +238,7 @@ def plot_cost_quality(res, speed):
     plt.close(fig)
 
 
-# ---- Main ------------------------------------------------------------------
+# Main
 
 def main():
     parser = argparse.ArgumentParser(description="Step 09: evaluate all models on the test set")

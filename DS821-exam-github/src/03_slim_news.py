@@ -1,19 +1,11 @@
 """
 Step 03: Read the 5.7 GB news file in chunks and keep only what we need.
 
-Course link: L2 s. 29 (clean lightly: the original headline is kept for the
-models), L1 s. 27-28.
-
 Input:  data/raw/Stock_news/All_external.csv
 Output: data/interim/news_slim.parquet  (date, ticker, title, publisher, url)
         outputs/03_slim_news_log.json
 
-Why: the raw file also holds full article texts and four summaries per row,
-which we do not use. Reading only five columns in chunks keeps memory low
-(it runs on a laptop), and the slim Parquet file is small enough to upload
-to Google Drive for the GPU steps.
-
-Filters applied here (all documented in the log):
+Filters applied here:
   - rows with no date, ticker or title
   - dates outside config.START_DATE to config.END_DATE
 
@@ -53,7 +45,7 @@ def slim_chunk(chunk, cols):
         "publisher": chunk[cols["publisher"]].astype("string") if "publisher" in cols else pd.NA,
         "url": chunk[cols["url"]].astype("string") if "url" in cols else pd.NA,
     })
-    # Dates without a time zone are read as UTC. Step 02 tells you whether that holds.
+    # Dates without a time zone are read as UTC.
     out["datetime_utc"] = pd.to_datetime(out["date_raw"], utc=True, errors="coerce", format="mixed")
     n_in = len(out)
     out = out.dropna(subset=["datetime_utc", "ticker", "title"])

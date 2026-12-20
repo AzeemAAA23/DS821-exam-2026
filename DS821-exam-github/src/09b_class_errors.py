@@ -1,24 +1,12 @@
 """
 Step 09b: A closer look at the errors, class by class.
 
-Course link: L3 (precision, recall and F1 per class; macro-F1 hides which class
-is weak), coding challenge 3 (confusion matrix).
+Macro-F1 averages the three classes. A fund cares most about negative news, and the test set has only 56 negative
+headlines. This step shows where each model's errors go and whether the
+student loses more on bad news than on good news.
 
-Why
-  Macro-F1 averages the three classes. A fund cares most about negative news
-  (negative firm-days have larger abnormal returns, step 10), and the test set has only 56 negative
-  headlines. This step shows where each model's errors go and whether the
-  student loses more on bad news than on good news.
-
-  Added on 17 Dec 2026, after the main results of step 09 were known: a closer
-  look at the errors, not a test planned in advance.
-
-What it reports
-  - recall, precision and F1 per class for every model
-  - the confusion matrix (rows = my label, columns = the model's label)
-  - sign reversals: positive called negative or the reverse
-  - paired bootstrap of the gap in recall on negative news (resampling the
-    negative headlines), teacher - DistilBERT and DistilBERT - FinBERT
+Added on 17 Dec 2026, after the main results of step 09 were known: a closer
+look at the errors, not a test planned in advance.
 
 Input:  data/processed/test_predictions.parquet (step 09)
 Output: outputs/09b_per_class.csv, outputs/09b_confusion.csv,

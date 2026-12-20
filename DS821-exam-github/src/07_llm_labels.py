@@ -1,9 +1,6 @@
 """
 Step 07: The LLM teacher labels headlines (positive / neutral / negative).
 
-Course link: L6 s. 28 (an open Qwen model as labeller; validate by hand),
-L7 s. 18-20 (same input, same output; structured output; a 7B model on a GPU).
-
 Input:  data/processed/handlabels_dev.xlsx (or .csv), handlabels_test.csv, llm_pool.parquet
 Output: data/processed/llm_dev.parquet       (teacher on the 100 dev headlines)
         data/processed/llm_test.parquet      (teacher on the 300 test headlines)
@@ -16,13 +13,10 @@ How the teacher answers
   examples (config.LLM_FEW_SHOT) and the headline. We do not let it write free
   text. We read the probability it gives to the first token of each label at
   the start of its answer and pick the largest. This is a restricted output
-  space (Lecture 7, s. 18): the same input always gives the same label, there
-  is nothing to parse, and we get probabilities (soft labels), which is what
-  distillation was first built on (Hinton, Vinyals & Dean 2015). The students
+  space (Lecture 7, s. 18). The students
   in step 08 are trained on the most likely label (hard labels); the
   probabilities are used to check the teacher's certainty (step 07b).
-  label_mass is the total probability on the three labels. If it is low, the
-  model wanted to answer something else: check the prompt.
+  label_mass is the total probability on the three labels.
 
 Run in this order (Colab, T4 GPU):
   python src/07_llm_labels.py dev               # 100 dev headlines + agreement with my labels
@@ -31,11 +25,6 @@ Run in this order (Colab, T4 GPU):
   python src/07_llm_labels.py pool              # all N_LLM_LABELS; saves every 500, resumes
   python src/07_llm_labels.py test              # 300 test headlines (scored in step 09)
   python src/07_llm_labels.py extra --n 5000    # optional: more labels for step 08b (own file)
-
-Another teacher (step 09d): give it a --tag, so its files never replace the main ones:
-  python src/07_llm_labels.py test --model Qwen/Qwen2.5-14B-Instruct --tag 14b --batch 8
-  -> data/processed/llm_test_14b.parquet, outputs/07_llm_test_14b_log.json
-  Same frozen prompt, same restricted output; nothing is tuned for the new model.
 """
 
 import argparse
@@ -58,7 +47,7 @@ from text_utils import write_log
 SAVE_EVERY = 500
 
 
-# ---- the model ------------------------------------------------------------------
+# the model
 def load_model(name):
     """Load tokenizer and model: 4-bit on a CUDA GPU, otherwise full precision."""
     tok = AutoTokenizer.from_pretrained(name)
@@ -100,7 +89,7 @@ def label_token_ids(tok):
     return ids
 
 
-# ---- the prompt -------------------------------------------------------------------
+# the prompt
 def messages(ticker, title):
     """Chat messages for one headline: instruction, worked examples, the headline."""
     msgs = [{"role": "system", "content": config.LLM_INSTRUCTION}]
@@ -139,7 +128,7 @@ def classify(tok, model, device, ids, df):
     return pd.DataFrame(rows, index=df.index)
 
 
-# ---- inputs -----------------------------------------------------------------------
+# inputs
 def read_hand(stem):
     """Hand-label file: the .xlsx I labelled if it exists, otherwise the .csv."""
     xlsx, csv = config.PROCESSED_DIR / f"{stem}.xlsx", config.PROCESSED_DIR / f"{stem}.csv"
@@ -170,7 +159,7 @@ def agreement_report(df):
     return out
 
 
-# ---- main ---------------------------------------------------------------------------
+# main
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["dev", "test", "pool", "extra"])

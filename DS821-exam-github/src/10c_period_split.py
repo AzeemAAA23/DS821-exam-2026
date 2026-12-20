@@ -5,9 +5,6 @@ Added 18 Dec 2026, after step 10. Step 10 reports 2009-2020 and 2017-2020, which
 overlap. Here the two periods are kept apart and the in-sample effect is tested
 directly. The reading of each test is written down below, before the run.
 
-Course link: L4 s. 40 (IC within each quarter, averaged over quarters),
-L5 (an efficient market leaves little to predict).
-
 Input:  data/processed/headline_scores.parquet   (step 10)
         data/processed/llm_labels.parquet, llm_labels_extra.parquet (steps 07, 08b)
         data/processed/news_clean.parquet          (to rebuild the training split of step 08)

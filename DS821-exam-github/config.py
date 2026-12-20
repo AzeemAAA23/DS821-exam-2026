@@ -2,10 +2,9 @@
 Project settings in one place: paths, periods, sample sizes and seeds.
 
 Every script imports this file, so a choice (e.g. the number of tickers) is made
-here once and documented here once. Change a value here, not inside a script.
+here once and documented here once.
 
 Data folder
------------
 By default data lives in ./data inside the repository (ignored by git).
 On Google Colab, point it to Google Drive before running a script:
 
@@ -20,7 +19,7 @@ but they disappear when the session closes, so run steps 01-04 in one session.
 import os
 from pathlib import Path
 
-# ---- Paths ---------------------------------------------------------------
+# Paths
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("DS821_DATA_DIR", ROOT / "data"))
 RAW_DIR = Path(os.environ.get("DS821_RAW_DIR", DATA_DIR / "raw"))  # files exactly as downloaded
@@ -31,7 +30,7 @@ OUTPUT_DIR = ROOT / "outputs"           # small logs, tables and figures (commit
 for _d in (RAW_DIR, INTERIM_DIR, PROCESSED_DIR, OUTPUT_DIR):
     _d.mkdir(parents=True, exist_ok=True)
 
-# ---- Source data (FNSPID, Dong et al. 2024) ---------------------------
+# Source data (FNSPID, Dong et al. 2024)
 HF_REPO_ID = "Zihan1004/FNSPID"
 HF_NEWS_FILE = "Stock_news/All_external.csv"      # news 2009 to mid-2020
 HF_PRICE_FILE = "Stock_price/full_history.zip"    # daily prices per ticker
@@ -40,7 +39,7 @@ NEWS_CSV = RAW_DIR / HF_NEWS_FILE
 PRICE_ZIP = RAW_DIR / HF_PRICE_FILE
 
 # Column names in All_external.csv. The first name in each list that exists in
-# the file is used. Check them with src/02_inspect_news.py and edit if needed.
+# the file is used.
 NEWS_COLUMNS = {
     "date": ["Date", "date", "datetime"],
     "title": ["Article_title", "title", "Title", "headline"],
@@ -49,7 +48,7 @@ NEWS_COLUMNS = {
     "url": ["Url", "url", "URL"],
 }
 
-# ---- Sample choices (the reasons are given in the report) ------------------------
+# Sample choices
 START_DATE = "2009-01-01"
 END_DATE = "2020-06-30"
 TRAIN_END = "2016-12-31"   # LLM labels and model training: up to here
@@ -58,8 +57,7 @@ N_TICKERS = 25             # most-covered tickers that also have price data
 MANUAL_TICKERS = None      # or a list, e.g. ["AAPL", "MSFT"], to override
 
 # Funds, not firms: a headline about an ETF says nothing about one company's
-# prospects. Step 04 skips these and takes the next ticker. Check the chosen
-# list by eye (step 04 prints it). Any other fund found that way is added here.
+# prospects. Step 04 skips these and takes the next ticker.
 EXCLUDE_TICKERS = ["EWJ", "SLV", "SPY", "QQQ", "GLD", "USO", "EEM", "IWM", "XLF", "DIA", "VXX", "TLT"]
 
 # A ticker's price file must cover this share of its headlines' dates. Catches
@@ -131,8 +129,7 @@ LEAK_COSINE = 0.8
 MARKET_TZ = "America/New_York"
 MARKET_CLOSE_HOUR = 16
 
-# Use the time of day in the raw dates? Step 02 (15 Dec 2026): 96.9 % of the
-# timestamps are exactly 00:00:00 UTC, i.e. a date without a time. The few with
+# Use the time of day in the raw dates? Step 02 (15 Dec 2026): timestamps are exactly 00:00:00 UTC, i.e. a date without a time. The few with
 # a time cluster at 1-8 UTC, which is implausible for US market news in UTC, so
 # their time zone is doubtful. With False, every headline is placed on its
 # calendar date and treated as possibly after the close: the first return we
@@ -141,13 +138,10 @@ USE_TIME_OF_DAY = False
 
 # Market benchmark for abnormal returns (AR = r_firm - r_market, Lecture 4).
 # Step 04 extracts the first of these that has a price file in the archive.
-# If none is there, download the S&P 500 (^GSPC or SPY) later with yfinance.
 MARKET_PROXIES = ["SPY", "IVV", "VOO", "QQQ"]
 
-# ---- LLM teacher (step 07) -------------------------------------------------
+# LLM teacher (step 07)
 # A free open-weight model, run on a Colab T4 GPU (Lecture 1, s. 6; Lecture 7, s. 20).
-# 7B in 4-bit needs about 5-6 GB of GPU memory. If it does not fit or is too slow,
-# use "Qwen/Qwen2.5-3B-Instruct". The report names the model that was used.
 LLM_MODEL = "Qwen/Qwen2.5-7B-Instruct"
 LLM_4BIT = True            # 4-bit quantization (needs a CUDA GPU and bitsandbytes)
 LLM_BATCH = 16
@@ -226,9 +220,7 @@ LLM_INSTRUCTION = (
 )
 
 # Optional worked examples in the prompt (few-shot): (ticker, headline, label).
-# They must never come from the dev or test headlines, or the dev score is no
-# longer honest.
-# These examples are written by hand to show the rules. Their tickers are not
+# These examples are written to show the rules. Their tickers are not
 # among the 25 firms, so they cannot overlap with the dev, test or pool headlines.
 LLM_FEW_SHOT = [
     ("ORCL", "Oracle to Acquire NetSuite for $9.3B", "neutral"),
@@ -241,7 +233,7 @@ LLM_FEW_SHOT = [
     ("MSFT", "Vanguard Group Buys Microsoft Corp, Apple Inc, Sells ...", "neutral"),
 ]
 
-# ---- Students (step 08) ----------------------------------------------------
+# Students (step 08)
 # Small, fast models trained on the teacher's labels (knowledge distillation).
 N_VAL = 500                          # teacher-labelled headlines kept for validation
 CURVE_SIZES = [250, 500, 1000, 2500, 4500]   # learning curve: training labels used
@@ -255,7 +247,7 @@ BERT_BATCH = 16
 BERT_MAX_LEN = 64
 MODELS_DIR = DATA_DIR / "models"     # trained students (on Drive, not in git)
 
-# ---- Evaluation (step 09) ----------------------------------------------------
+# Evaluation (step 09)
 FINBERT_MODEL = "ProsusAI/finbert"   # off-the-shelf financial sentiment model
 # Zero-shot baseline as in coding challenge 4: the label whose sentence is
 # closest to the headline in embedding space. No labels used at all.

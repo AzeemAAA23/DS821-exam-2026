@@ -1,15 +1,6 @@
 """
 Step 09d: Would a bigger teacher be better? Qwen2.5-14B against Qwen2.5-7B.
 
-Course link: L7 s. 18-20 (model size, cost of running an LLM), L1 ("which
-model, and what do you give up?"), coding challenge 3 (kappa).
-
-Why
-  When this step was written, step 08b suggested on a single run that more labels
-  from the same teacher do not help (step 08c later showed that this rested on one
-  lucky run). This step tests the other option directly: does a larger teacher
-  agree more with my labels?
-
 Design (decided before the run, 17 Dec 2026, and reported whatever the result)
   - The 14B model gets exactly the frozen prompt, few-shot examples and
     restricted output of the 7B teacher (step 07 with --tag 14b). Nothing is
@@ -17,9 +8,6 @@ Design (decided before the run, 17 Dec 2026, and reported whatever the result)
     development set is not used to choose a teacher.
   - Scored against my frozen test labels with the same paired bootstrap as
     step 09: gap in macro-F1 to the 7B teacher, 95 % interval.
-  - Cost from the measured time per 1,000 headlines and the same GPU price.
-  - Only the teachers are compared here; students trained on 14B labels are
-    compared in step 08d.
 
 Input:  data/processed/llm_test.parquet (7B), llm_test_14b.parquet (14B),
         handlabels_test_frozen.xlsx (via step 09), outputs/07_llm_test_log.json,
@@ -85,9 +73,6 @@ def main():
     res.index.name = "model"
 
     # Speed and cost per million headlines, measured on the same kind of GPU
-    # Speed on the same 5,000 pool headlines when both teachers labelled them (step 07
-    # pool, --tag 14b): more headlines and the same job, so a fairer comparison than
-    # the 300 test headlines. Falls back to the test runs otherwise.
     pool7, pool14 = read_log("07_llm_pool_log.json"), read_log(f"07_llm_pool_{TAG}_log.json")
     speed_from = "pool" if (pool7 and pool14) else "test"
     src7, src14 = (pool7, pool14) if speed_from == "pool" else (log7, log14)

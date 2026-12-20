@@ -1,16 +1,12 @@
 """
 Step 01: Download the FNSPID news file and price archive from Hugging Face.
 
-Course link: L1 s. 6 and 26 (free data and tools, Colab), L1 s. 27-28 (relative
-paths, run from main).
-
 Input:  nothing (downloads from huggingface.co/datasets/Zihan1004/FNSPID)
 Output: data/raw/Stock_news/All_external.csv   (~5.7 GB)
         data/raw/Stock_price/full_history.zip  (~0.6 GB)
         outputs/01_download_log.json
 
-Free and public, no account needed. The download resumes if it is interrupted:
-just run the script again. Files that are already there are not downloaded again.
+The download resumes if it is interrupted. Files that are already there are not downloaded again.
 
 Run from the repository root:  python src/01_download_data.py
 """

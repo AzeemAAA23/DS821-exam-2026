@@ -2,17 +2,8 @@
 Step 09c: A cascade. The cheap student labels every headline, and only the
 headlines it is least sure about go to the LLM teacher.
 
-Course link: L7 s. 18-20 (cost of running an LLM), L1 ("score 1 million
-headlines per second: which model, and what do you give up?"), coding
-challenge 3 (kappa). Related work: LLM cascades, e.g. FrugalGPT (Chen,
+Related work: LLM cascades, e.g. FrugalGPT (Chen,
 Zaharia & Zou 2023).
-
-Why
-  Steps 08-09 compare two options for the hedge fund: run the teacher on every
-  headline, or run the distilled student. A cascade is a third option: pay for
-  the teacher only where the student is uncertain. If the student's uncertainty
-  points to its errors, a small share of teacher calls should recover most of
-  the gap to the teacher at a fraction of its cost.
 
 How
   Uncertainty = margin = p(most likely label) - p(second most likely), from
@@ -27,16 +18,14 @@ No choice on the test set
   DEV headlines only, by a rule fixed in advance (RULE below), and then read
   off the test curve. Two caveats: 100 headlines make the choice noisy (one
   headline is about one point), and the prompt was tuned on the same 100, so the
-  teacher looks a little better there than elsewhere. That pushes the rule
-  towards a larger share, i.e. the cost saving is, if anything, understated.
+  teacher looks a little better there than elsewhere.
 
-Added 16 Dec 2026 as an extension, after steps 08-09 had shown that the student
-is close to the teacher. It changes no earlier result.
+Added 16 Dec 2026 as an extension, after steps 08-09. It changes no earlier result.
 
 Does the margin find the errors?
   AUC of the margin for telling the student's correct labels from its errors on
   the test set (0.5 = no better than chance). If it is near 0.5, routing by
-  margin cannot work, which is a finding in itself.
+  margin cannot work.
 
 Input:  data/processed/handlabels_test_frozen.xlsx (via step 09), llm_test.parquet,
         handlabels_dev.xlsx / .csv, llm_dev.parquet, data/models/distilbert,
@@ -74,7 +63,7 @@ def load_step(filename, name):
     return module
 
 
-# ---- The cascade (pure function, no files) ---------------------------------
+# The cascade (pure function, no files)
 
 def margins(probs):
     """p(top label) - p(second label) for every row of a probability matrix."""
@@ -121,7 +110,7 @@ def recommended_share(dev_curve):
     return float(ok["share_to_teacher"].min())
 
 
-# ---- DistilBERT probabilities -------------------------------------------------
+# DistilBERT probabilities
 
 @torch.no_grad()
 def bert_probs(texts, device):
@@ -163,7 +152,7 @@ def plot(curve, speed):
     plt.close(fig)
 
 
-# ---- Main ------------------------------------------------------------------
+# Main
 
 def main():
     step07 = load_step("07_llm_labels.py", "step07")

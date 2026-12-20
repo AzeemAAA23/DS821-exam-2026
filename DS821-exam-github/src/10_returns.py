@@ -1,12 +1,6 @@
 """
 Step 10: Does headline sentiment tell us something about returns?
 
-Course link: L4 s. 40 (returns not prices, abnormal returns against the market,
-start the clock when the article is public, two targets AR and |AR|, IC within
-each quarter averaged over quarters), coding challenge 5 (log returns minus
-SPY), L5 s. 9-12 (Granger: does yesterday's sentiment predict today's return,
-and do yesterday's returns predict today's sentiment?).
-
 Input:  data/processed/news_clean.parquet   (all headlines of the 25 firms)
         data/interim/prices.parquet, prices_market.parquet (SPY)
         data/models/                         (students, step 08), FinBERT
@@ -15,12 +9,6 @@ Output: data/processed/headline_scores.parquet  (sentiment of every headline)
         outputs/10_event_study.csv and .png      (mean AR around the news)
         outputs/10_granger.csv                   (both directions, lags 1, 3, 5)
         outputs/10_returns_log.json
-
-Why the students
-  The teacher labelled 5,300 headlines in about 1.5 hours. Scoring all 42,844
-  headlines that name their firm would take it about 13 GPU hours. The students
-  do it in about a minute: that is the point of distillation. FinBERT is scored
-  as the off-the-shelf comparison.
 
 Sentiment score
   S = p(positive) - p(negative), between -1 and 1. Several headlines for the same
@@ -42,25 +30,21 @@ Timing (the dates are calendar dates without a time of day, see step 05)
   Day 1oc uses the unadjusted open and close of the same day for the firm and
   for SPY, so both prices are on the same basis.
 
-Information coefficient (L4 s. 40)
+Information coefficient
   Within each quarter, the Spearman rank correlation between S and the AR of a
   given day (direction) and between |S| and |AR| (size). The mean over quarters
   and t = mean / sd * sqrt(number of quarters). Reported for all years and for
   2017-2020, which the students never saw in training.
 
-Granger (L5 s. 10)
-  Panel of firm-days (no news = S of 0). Two regressions with p = 1, 3, 5 lags:
-    AR_t = a + sum b_j AR_t-j + sum c_j S_t-j     (does sentiment lead returns?)
-    S_t  = a + sum b_j S_t-j  + sum c_j AR_t-j    (do returns lead sentiment?)
-  H0: all c_j = 0, F-test with standard errors clustered by day (all firms share
+Granger
+  Panel of firm-days (no news = S of 0). F-test with standard errors clustered by day (all firms share
   the day's market news). As the lecture stresses, this is prediction in time,
-  not causation, and an efficient market leaves little to predict.
+  not causation.
 
 Robustness (--exclude-price-moves)
   Headlines that report a price move (PRICE_MOVE_PATTERN in config) describe
   returns rather than predict them, and the label rules count an explicit rise
-  as positive. The run without them reuses the scores and writes every output
-  with the suffix _no_price_moves.
+  as positive.
 """
 import argparse
 import json
@@ -93,7 +77,7 @@ MIN_EVENTS_PER_QUARTER = 30
 OOS_START = f"{int(config.TRAIN_END[:4]) + 1}-01-01"
 
 
-# ---- Sentiment scores ------------------------------------------------------
+# Sentiment scores
 
 def score_headlines(texts):
     """S = p(positive) - p(negative) for every signal."""
@@ -127,7 +111,7 @@ def score_headlines(texts):
     return pd.DataFrame(out)
 
 
-# ---- Returns ---------------------------------------------------------------
+# Returns
 
 def abnormal_returns(px=None, mk=None):
     """Wide table: trading days x tickers, log return minus SPY (coding challenge 5)."""
@@ -159,7 +143,7 @@ def abnormal_returns(px=None, mk=None):
     return ar, ar_oc, calendar, str(mk["ticker"].iloc[0]), bad
 
 
-# ---- Analyses --------------------------------------------------------------
+# Analyses
 
 def information_coefficients(ev, signal, day, quarters_from=None):
     import warnings
@@ -271,7 +255,7 @@ def plot_event_study(es, suffix, note):
     plt.close(fig)
 
 
-# ---- Main ------------------------------------------------------------------
+# Main
 
 def main():
     parser = argparse.ArgumentParser(description="Step 10: sentiment and returns")

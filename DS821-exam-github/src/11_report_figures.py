@@ -3,7 +3,7 @@ Step 11: The four figures in the report, drawn from the saved results.
 
 This step trains and scores nothing. It reads the result tables that steps 08b,
 08c, 08d, 09, 09d and 10 wrote to outputs/ and draws Figures 1, 2, D1 and D2 of
-the report, so every figure can be traced to the numbers behind it.
+the report.
 
 Figure 1   Macro-F1 on my 300 test labels against batch inference time per
            million headlines (09_test_results.csv, 09_speed_cost.csv,

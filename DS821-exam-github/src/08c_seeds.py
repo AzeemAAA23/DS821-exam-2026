@@ -1,29 +1,16 @@
 """
 Step 08c: How much does DistilBERT vary from one training run to the next?
 
-Course link: L3 s. 35-42 and coding challenge 3 (fine-tuning DistilBERT),
-L4 (report uncertainty, not only a point estimate).
-
-Why
-  Steps 08 and 08b trained each DistilBERT once, with one random seed. Fine-
-  tuning can vary between runs (the random order of the batches and the new
-  classification layer), so a gap of one or two points between two students
-  could be noise. Two claims rest on single runs:
-    - DistilBERT reaches 95 % of the teacher's macro-F1 (step 09), and
-    - 9,488 teacher labels are no better than 4,500 on my labels (step 08b).
-  Here DistilBERT is trained again with new seeds on exactly the same data, and
-  the spread is reported.
+Steps 08 and 08b trained each DistilBERT once, with one random seed. Fine-
+tuning can vary between runs (the random order of the batches and the new
+classification layer), so a gap of one or two points between two students
+could be noise.
+Here DistilBERT is trained again with new seeds on exactly the same data, and
+the spread is reported.
 
 Design (decided before the run, 17 Dec 2026, and reported whatever the result)
   - Same data, split, settings and order of rows as steps 08 and 08b; only the
     seed changes (SEEDS below). The main students are not replaced.
-  - Each run is scored on my 300 frozen test labels and on the 499 validation
-    headlines against the teacher. The main runs of steps 08 and 08b are scored
-    again from their saved models and listed as seed "main".
-  - Per training size: mean, standard deviation, min and max over all runs; and
-    per seed the paired change from 4,500 to all labels.
-  - Per run, the paired bootstrap gap in macro-F1 to the teacher and to FinBERT,
-    exactly as in step 09 (the predictions are saved, so this can be checked).
 
 Input:  as step 08b (llm_labels.parquet, llm_labels_extra.parquet), the frozen
         test labels (via step 09), data/models/distilbert and

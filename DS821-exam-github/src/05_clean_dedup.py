@@ -1,28 +1,14 @@
 """
 Step 05: Keep the chosen tickers, remove duplicates, and add market-time fields.
 
-Course link: L6 s. 5, 9, 14 and 20-23 (blocking, false positives vs negatives,
-hand check of pairs), L2 s. 13 (Unicode normalisation), coding challenge 6
-(ticker-name dictionary), L4 s. 40 (timing).
-
 Input:  data/interim/news_slim.parquet, data/interim/tickers.json
 Output: data/processed/news_clean.parquet
         outputs/05_near_dup_examples.csv  (pairs to check by eye)
         outputs/05_clean_dedup_log.json
 
-Duplicates matter for three reasons:
-  1. Leakage: a near-identical headline in both training and test data makes
-     a model look better than it is.
-  2. Timing: only the first version of a story is news. Later copies are
-     already in the price (EMH, Lectures 1 and 7). So we keep the earliest.
-  3. Double counting: ten copies of one story would count as ten observations
-     in the return analysis and inflate t-statistics.
-
 Method (record linking, Lecture 6):
   a) Exact duplicates after light normalisation (lowercase, no punctuation),
      within the same ticker and a window of config.NEAR_DUP_WINDOW_DAYS days.
-     The same text much later (templates such as "Notable option activity: X")
-     is a new event and is kept.
   b) Near-duplicates (optional, --no-near-dups to skip): BLOCK on ticker and a
      time window of config.NEAR_DUP_WINDOW_DAYS days, then compare all pairs in
      the block with word Jaccard similarity >= config.NEAR_DUP_JACCARD.
@@ -30,22 +16,11 @@ Method (record linking, Lecture 6):
      key_tokens): "52-week low, August 8th" and "... August 9th" share almost
      all words but are different stories. Added after a hand check of 50 pairs
      (37 of 50 were true duplicates without it; 15 Dec 2026).
-     Blocking keeps the comparisons few, so MinHash/LSH is not needed at this
-     sample size. LSH would be the tool for the full multi-million-row file.
 
 Link check: mentions_firm is True if the headline names its firm (ticker or a
-name from config.COMPANY_NAMES). Nothing is dropped; the share goes in the log
-and the flag can be used later as a robustness check.
+name from config.COMPANY_NAMES). Nothing is dropped; the share goes in the log.
 
-Market time: a headline with a real time of day (and config.USE_TIME_OF_DAY True)
-gets its New York time and a flag for whether it came after the 16:00 close
-(then the earliest tradable return is the next day's).
-Headlines with a date but no time of day (in FNSPID: exactly 00:00:00 UTC), or
-all headlines if config.USE_TIME_OF_DAY is False, cannot be placed before or after the
-close. They keep their calendar date and are flagged after_close = True, the
-conservative choice: we never assume we could have traded on them the same day.
-
-Hand check (Lecture 6: always validate a sample): I read the 50 pairs in
+Hand check: I read the 50 pairs in
 outputs/05_near_dup_examples.csv and counted how many really are the same story.
 That share is the precision of the duplicate rule, given in the report.
 
@@ -73,7 +48,7 @@ from text_utils import jaccard, key_tokens, keys_compatible, normalize_title, wo
 def mentions_firm(df):
     """True if the normalised headline contains the ticker or one of the firm's
     names from config.COMPANY_NAMES, as whole words. A check of the FNSPID
-    ticker link, not a filter (Lecture 6: validate the link)."""
+    ticker link."""
     names = {t: [t.lower()] + [n.lower() for n in config.COMPANY_NAMES.get(t, [])]
              for t in df["ticker"].unique()}
     patterns = {t: re.compile(r"\b(" + "|".join(re.escape(n) for n in ns) + r")\b")

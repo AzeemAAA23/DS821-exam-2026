@@ -1,17 +1,12 @@
 """
 Step 08b: Would more teacher labels help? The learning curve beyond 4,500.
 
-Course link: L3 s. 35-42 and coding challenge 3 (fine-tuning DistilBERT),
-coding challenge 3 (kappa), L7 s. 19 (measure against hand labels).
-
-Why
-  In step 08, DistilBERT was still improving at 4,500 training labels. The
-  teacher labelled more pool headlines (step 07, mode "extra"). Here the
-  students are trained on 4,500 + extra labels and scored on the SAME
-  validation set as in step 08, so the learning curve simply continues.
-  The main students of steps 08-10 are not replaced: they were chosen before
-  these results were seen. This step is an extension that answers the hedge
-  fund's question "how many LLM labels are worth paying for?".
+In step 08, DistilBERT was still improving at 4,500 training labels. The
+teacher labelled more pool headlines (step 07, mode "extra"). Here the
+students are trained on 4,500 + extra labels and scored on the SAME
+validation set as in step 08, so the learning curve simply continues.
+The main students of steps 08-10 are not replaced: they were chosen before
+these results were seen.
 
 Input:  data/processed/llm_labels.parquet and llm_labels_extra.parquet
         data/processed/handlabels_dev.csv / handlabels_test.csv (ids and titles)
@@ -21,10 +16,6 @@ Output: outputs/08b_learning_curve.csv and .png  (step 08's curve continued)
         outputs/08b_test_comparison.csv          (more labels vs the main students, on my labels)
         data/models/extended/                    (the students trained on all labels)
         outputs/08b_more_labels_log.json
-
-Leaks
-  Extra labels are dropped if their title is in the validation set, or if they
-  are a near-copy (TF-IDF cosine >= LEAK_COSINE) of a dev or test headline.
 """
 import importlib.util
 import json

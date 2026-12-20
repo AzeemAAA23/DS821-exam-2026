@@ -1,14 +1,9 @@
 """
 Step 08d: Does a student trained on the bigger teacher's labels inherit its gain?
 
-Course link: L7 (distillation: the student learns from the teacher's labels),
-L3 and coding challenge 3 (fine-tuning DistilBERT), L4 (uncertainty).
-
-Why
-  Step 09d showed that Qwen2.5-14B agrees more with my test labels than the 7B
-  teacher (+0.05 macro-F1). The fund does not run the teacher, it runs the
-  student. So the question that matters is whether a student trained on 14B
-  labels is better than one trained on 7B labels.
+Step 09d showed that Qwen2.5-14B agrees more with my test labels than the 7B
+teacher (+0.05 macro-F1). The fund does not run the teacher, it runs the
+student.
 
 Design (decided before the run, 17 Dec 2026, and reported whatever the result)
   - Same headlines, two teachers. The 14B teacher labels the same pool
@@ -18,8 +13,6 @@ Design (decided before the run, 17 Dec 2026, and reported whatever the result)
     difference between the two students is which teacher labelled the data.
   - Stopping rule: the 14B labels made by Friday 18 Dec 2026, 10:00 are used,
     however many that is (all 4,500 training headlines if the run finishes).
-  - Same settings as step 08 (DistilBERT, 2 epochs, lr 3e-5, batch 16), three
-    seeds as in step 08c. Validation headlines are not used for training.
   - Scored on my 300 frozen test labels. Per seed, the paired bootstrap gap
     (14B student - 7B student); and one test over all seeds: the gap in
     macro-F1 averaged over the three seeds, bootstrapped over the headlines.

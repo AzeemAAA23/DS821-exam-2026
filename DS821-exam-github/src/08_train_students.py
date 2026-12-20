@@ -9,10 +9,6 @@ Output: data/models/                        (the trained students)
         outputs/08_learning_curve.csv and .png
         outputs/08_train_students_log.json
 
-Course link: L3 s. 6 ("always start with Naive Bayes"), L3 s. 35-42 and coding
-challenge 3 (fine-tuning DistilBERT), L4 s. 34 and coding challenge 4 (sentence
-embeddings), coding challenge 3 (Cohen's kappa), L6 s. 5 (duplicates).
-
 The students (cheapest first)
   nb          Naive Bayes on word counts. The baseline from Lecture 3.
   tfidf_lr    TF-IDF on words and word pairs + logistic regression.
@@ -25,18 +21,9 @@ Split
   N_VAL teacher-labelled headlines are held out for validation. The split is by
   normalised title: a headline that occurs twice in the pool (templates repeat
   across years) is always on one side. Otherwise a student is validated on a
-  copy of a training headline and its score is too high. Coding challenge 3 uses
-  a plain random split; here the data has repeats, so we group.
+  copy of a training headline and its score is too high.
 
-What "good" means here
-  Validation measures agreement with the TEACHER (accuracy, macro-F1, kappa):
-  how well the student imitates it. Agreement with MY hand labels is measured
-  once, on the untouched test set, in step 09.
-
-Learning curve
-  Each student is trained on the first 250, 500, 1,000, 2,500 and 4,500 rows of
-  one fixed random order of the training data (nested subsets), and scored on the
-  same validation set. A flat end means more teacher labels would not help.
+Validation measures agreement with the TEACHER (accuracy, macro-F1, kappa). Agreement with MY hand labels is measured in step 09.
 
 The regularisation C of the logistic regressions is chosen on the validation
 set at the full training size and then kept for the whole curve.
@@ -70,7 +57,7 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 LABEL_ID = {lab: i for i, lab in enumerate(config.LABELS)}
 
 
-# ---- Data ------------------------------------------------------------------
+# Data
 
 def load_data():
     labels = pd.read_parquet(config.PROCESSED_DIR / "llm_labels.parquet")
@@ -107,7 +94,7 @@ def agreement(y_true, y_pred):
             "kappa": round(cohen_kappa_score(y_true, y_pred), 3)}
 
 
-# ---- Students 1-2: bag of words ---------------------------------------------
+# Students 1-2: bag of words
 
 def make_nb():
     return make_pipeline(CountVectorizer(), MultinomialNB())
@@ -118,7 +105,7 @@ def make_tfidf_lr(C):
                          LogisticRegression(C=C, max_iter=2000))
 
 
-# ---- Student 3: sentence embeddings (embed() from coding challenge 4) --------
+# Student 3: sentence embeddings (embed() from coding challenge 4)
 
 class Embedder:
     def __init__(self, name):
@@ -140,7 +127,7 @@ class Embedder:
         return torch.cat(out).numpy()
 
 
-# ---- Student 4: DistilBERT (training loop from coding challenge 3) -----------
+# Student 4: DistilBERT (training loop from coding challenge 3)
 
 def train_bert(texts, labels, seed=None):
     """Fine-tune DistilBERT. Coding challenge 3, adapted to three labels.
@@ -179,7 +166,7 @@ def bert_predict(tok, bert, texts):
     return torch.cat(out).numpy()
 
 
-# ---- Main ------------------------------------------------------------------
+# Main
 
 def pick_C(make, X_train, y_train, X_val, y_val):
     """The C with the highest macro-F1 against the teacher on the validation set."""

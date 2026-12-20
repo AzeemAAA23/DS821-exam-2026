@@ -1,16 +1,8 @@
 """
 Step 06c: A second annotator. How far does another person agree with me?
 
-Course link: L1 s. 10 and L7 s. 19 (hand labels as the yardstick), coding
-challenge 3 (Cohen's kappa).
-
-Why
-  All gold labels are mine, and my agreement with myself (kappa 0.95, step 09)
-  was measured one day after the first labelling, so memory may inflate it.
-  A second person who labels by my label guide gives an independent check:
-    - of my definition: can someone else apply it from the guide alone?
-    - of the ceiling: if two people agree less than I agree with myself, the
-      room left for a better teacher is smaller than kappa 0.95 suggests.
+All gold labels are mine, and my agreement with myself (kappa 0.95, step 09)
+was measured one day after the first labelling, so memory may inflate it.
 
 Design (decided before the labelling, 17 Dec 2026, and reported whatever the result)
   - 50 headlines drawn at random from the 100 I re-labelled (step 06b), so my
@@ -18,8 +10,6 @@ Design (decided before the labelling, 17 Dec 2026, and reported whatever the res
     headlines. Drawn with a fixed seed, shown in a new order, without labels.
   - The second annotator gets only the label guide (Appendix A) and the file. They do
     not see my labels, the teacher's labels or any model output.
-  - Agreement with bootstrap 95 % intervals. With 50 headlines the intervals
-    are wide (kappa about +-0.15): this is a check, not a precise measurement.
 
 Run
   python src/06c_second_annotator.py make    # writes handlabels_second.xlsx

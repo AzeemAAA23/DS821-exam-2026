@@ -1,17 +1,9 @@
 """
 Step 10b: The return test on firms the students have never seen.
 
-Course link: L4 s. 40 (IC within quarters), coding challenge 5 (AR against SPY),
-coding challenge 6 and L6 s. 22 (report which firms were not linked and why).
-
-Why
-  Steps 01-10 use 25 firms. The labels, the teacher and the students stay as
-  they are. Here the trained students score the headlines of the next
-  N_EXTRA_FIRMS firms by number of headlines, firms they never saw, and the
-  return test is repeated on them and on all firms together.
-  This is what distillation buys: the teacher would need many GPU hours for
-  these headlines (see the log), the students need minutes. With more firms the
-  information coefficient is measured more precisely (noise about 1/sqrt(N)).
+Steps 01-10 use 25 firms. Here the trained students score the headlines of the next
+N_EXTRA_FIRMS firms by number of headlines, firms they never saw, and the
+return test is repeated on them and on all firms together.
 
 Input:  data/interim/news_slim.parquet, the price archive, outputs/04_ticker_counts.csv
         data/processed/news_clean.parquet and headline_scores.parquet (the 25 firms)
@@ -37,12 +29,6 @@ Cleaning (same as step 05)
   company names for these firms, so the "names its firm" filter of step 05
   cannot be used. To compare like with like, the 25 firms are also tested with
   all their headlines, not only those that name the firm.
-
-Firm groups in the output
-  25 firms, names firm   the main result of step 10
-  25 firms, all          the same firms, every headline
-  extra firms, all       the new firms (never seen in training)
-  all firms, all         both together
 """
 import importlib.util
 import json

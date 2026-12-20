@@ -9,11 +9,8 @@ Output: outputs/07b_check_training_data_log.json
         data/processed/train_exclude_ids.csv  (near-copies of dev/test, left out in 08)
         outputs/07b_label_examples.csv      (20 random labelled headlines to read)
 
-Why
-  The students learn only from these labels. An error here carries into every
-  later number, so we check the data the way Lecture 6 asks for linked data:
-  count, look for leaks, and read a sample by hand ("fluent, confident and
-  wrong: always validate a sample by hand", L6 s. 28).
+The students learn only from these labels. An error here carries into every
+later number.
 
 What is checked (each line prints OK or CHECK)
   1. Size and completeness: number of labels, unique ids, missing values, and the
@@ -24,14 +21,12 @@ What is checked (each line prints OK or CHECK)
   4. Leaks into the hand-labelled sets: no shared id, no identical normalised
      title, and no near-copy (TF-IDF cosine >= config.LEAK_COSINE). Borderline
      near-copies are written to train_exclude_ids.csv and left out in step 08.
-  5. Repeats inside the training data: identical titles. They matter for the
-     train/validation split in step 08: copies must stay on the same side, or
-     the validation score is too high.
+  5. Repeats inside the training data: identical titles.
   6. Same title, several tickers: the teacher sees the ticker, a student that
      reads only the title does not.
   7. Spread over years and tickers, and the label shares.
   8. Teacher confidence: the gap between the two most likely labels.
-  9. Text: HTML leftovers such as &amp;, very short titles (clean lightly, L2 s. 29).
+  9. Text: HTML leftovers such as &amp;, very short titles.
 
 The test hand labels are not read: only their ids and titles are used.
 """

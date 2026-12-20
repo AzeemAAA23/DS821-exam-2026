@@ -1,9 +1,6 @@
 """
 Step 04: Choose the tickers to study, and extract their prices.
 
-Course link: L6 s. 22 and coding challenge 6 (report what was not linked and
-why), coding challenge 5 (SPY as market benchmark; survivorship bias).
-
 Input:  data/interim/news_slim.parquet
         data/raw/Stock_price/full_history.zip
 Output: outputs/04_ticker_counts.csv      (every ticker: coverage and price availability)
@@ -13,13 +10,11 @@ Output: outputs/04_ticker_counts.csv      (every ticker: coverage and price avai
         data/interim/prices_market.parquet (market benchmark, if the archive has one)
         outputs/04_choose_tickers_log.json
 
-Rule (the reasons are given in the report): the config.N_TICKERS tickers with the most
+Rule: the config.N_TICKERS tickers with the most
 headlines that (a) are firms, not funds (config.EXCLUDE_TICKERS), (b) have a
 price file that covers at least config.MIN_PRICE_COVERAGE of their news dates
 (a reused ticker fails this), and (c) have news in at least 80 % of the
-calendar years in the period. Many headlines per firm gives power for the return
-analysis; coverage across years keeps the sample comparable over time.
-Set config.MANUAL_TICKERS to override.
+calendar years in the period.
 
 Known bias: survivorship. Tickers with price files up to 2020 are
 firms that still existed, so failed firms are under-represented.
@@ -109,7 +104,7 @@ def main():
         price_frames.append(px)
     print(f"Chosen tickers ({len(chosen)}): {chosen}")
 
-    # What fell out, and why (Lecture 6: report what you lost): every ticker with
+    # What fell out, and why: every ticker with
     # more headlines than the last chosen one that was not chosen.
     passed = counts.loc[list(reasons)].copy()
     passed["reason"] = pd.Series(reasons)

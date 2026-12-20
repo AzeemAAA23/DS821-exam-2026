@@ -1,9 +1,6 @@
 """
 Step 06: Draw the headlines to label by hand, and build the pool for LLM labels.
 
-Course link: L1 s. 10 and L7 s. 19 (hand labels to measure agreement), L4 s. 27
-(a model can recognise the era of a text: training period vs later years).
-
 Input:  data/processed/news_clean.parquet
 Output: data/processed/handlabels_dev.xlsx  and .csv   (config.N_DEV rows)
         data/processed/handlabels_test.xlsx and .csv   (config.N_TEST rows)
@@ -17,12 +14,9 @@ Which headlines
 
 Hand-label sample
   Stratified by year: the same number of headlines from every year, so the test
-  set covers the whole period, not just the years with most news. Fixed seed.
-  The label files show only id, ticker, date and headline, plus an empty
-  'label' column (a dropdown in the .xlsx) and a 'comment' column.
+  set covers the whole period. Fixed seed.
   DEV is for tuning prompts and thresholds. TEST stays untouched until the
-  final evaluation. Both cover all years, so the test set can also be split
-  into the training period (up to config.TRAIN_END) and the years after it.
+  final evaluation.
 
 LLM pool
   Headlines up to config.TRAIN_END (training period), minus every hand-labelled

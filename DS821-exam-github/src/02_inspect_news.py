@@ -1,20 +1,8 @@
 """
 Step 02: Look at the raw news file before deciding anything.
 
-Course link: L4 s. 40 (timing: start the clock when the article is public, so the
-timestamps are inspected before anything else), L2 s. 13 (encoding).
-
 Input:  data/raw/Stock_news/All_external.csv
 Output: outputs/02_inspect_report.txt
-
-Answers the questions the next steps depend on:
-  - Which columns are there, and does config.NEWS_COLUMNS match them?
-  - What does the date column look like? Does it have a time of day?
-    Does it carry a time zone (e.g. "UTC")? (Needed for the before/after-close
-    split and for matching news to the right trading day.)
-  - Which price files are in the price archive, and what columns do they have?
-
-Reads only the first rows, so it runs in seconds.
 
 Run:  python src/02_inspect_news.py
 """
@@ -49,7 +37,7 @@ def main():
     say("First 5 rows (date, ticker, title):")
     say(head[[cols["date"], cols["ticker"], cols["title"]]].head().to_string())
 
-    # --- The date column ---
+    # The date column
     raw = head[cols["date"]].dropna().astype(str)
     say()
     say(f"Examples of raw date values: {raw.sample(min(8, len(raw)), random_state=1).tolist()}")
@@ -64,7 +52,7 @@ def main():
     say("(US trading hours are 14:30-21:00 UTC). If they cluster around 9-16,")
     say("they may be New York time.")
 
-    # --- Price archive ---
+    # Price archive
     if config.PRICE_ZIP.exists():
         with zipfile.ZipFile(config.PRICE_ZIP) as z:
             names = [n for n in z.namelist() if n.lower().endswith(".csv")]

@@ -1,10 +1,6 @@
 """
 Step 06b: Check and freeze my 300 test labels, and make the blind re-label file.
 
-Course link: L1 s. 10 and L7 s. 19 (hand labels as the yardstick), coding
-challenge 3 (Cohen's kappa). Self-agreement shows how far one annotator agrees
-with himself: no model can be expected to agree with me more than I do.
-
 Input:  data/processed/handlabels_test.xlsx   (my labels, step 06)
 Output: data/processed/handlabels_test_frozen.xlsx  (copy that is never edited)
         data/processed/handlabels_relabel.xlsx      (N_RELABEL of the same
@@ -17,8 +13,7 @@ Steps
      fingerprint is logged. Step 09 reads the frozen copy and checks the
      fingerprint, so a label changed after this point is noticed.
   3. N_RELABEL headlines are drawn at random and shuffled into a new file with an
-     empty label column. Label them again at least a day later, without looking
-     at the first labels or at the teacher's test labels.
+     empty label column.
 
 Run it once. It refuses to overwrite a frozen file with different content, or a
 re-label file that already holds labels.
